@@ -197,6 +197,7 @@ PRODUCT_PACKAGES += \
 
 # Camera
 PRODUCT_PACKAGES += \
+    Aperture \
     android.hardware.camera.provider-service.lineage
 
 PRODUCT_PACKAGES += \
