@@ -308,6 +308,11 @@ $(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class
 $(call soong_config_set,lineage_health,charging_control_charging_enabled,0)
 $(call soong_config_set,lineage_health,charging_control_charging_disabled,1)
 
+# Charging speed: Slow = 5V only, no QC/PPS, input limited (Settings › Battery)
+$(call soong_config_set,lineage_health,fast_charge_node,/sys/module/qpnp_smb5/parameters/slow_charge)
+$(call soong_config_set,lineage_health,fast_charge_value_none,Y)
+$(call soong_config_set,lineage_health,fast_charge_value_fast_charge,N)
+
 # HIDL
 PRODUCT_PACKAGES += \
     android.hidl.base@1.0 \
@@ -429,6 +434,7 @@ $(call soong_config_set_bool,recovery,target_recovery_uses_qti_drm,true)
 
 # Rootdir
 PRODUCT_PACKAGES += \
+    fstab.charger_persist \
     fstab.qcom \
     fstab.qcom.ramdisk \
     fstab.qcom.vendor_ramdisk

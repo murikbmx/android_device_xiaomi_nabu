@@ -10,3 +10,33 @@ on boot
     chown system system /sys/class/drm/card0-DSI-1/panel_info
     chmod 0744 /sys/class/drm/card0-DSI-1/panel_info
     chmod 0666 /dev/input/event2
+
+# Charging speed (vendor.lineage.health FastCharge): slow_charge 1 = slow
+# (5V only, no QC/PPS), 0 = fast; input current from Settings › Battery
+on boot
+    chown system system /sys/module/qpnp_smb5/parameters/slow_charge
+    chmod 0660 /sys/module/qpnp_smb5/parameters/slow_charge
+
+on property:persist.sys.slow_charge_ma=*
+    write /sys/module/qpnp_smb5/parameters/slow_charge_icl_ma ${persist.sys.slow_charge_ma}
+    mkdir /mnt/vendor/persist/charging 0700 root root
+    write /mnt/vendor/persist/charging/slow_charge_ma ${persist.sys.slow_charge_ma}
+
+# Charging speed chosen in Settings (1 = slow), mirrored by LineageHealth
+on property:persist.sys.slow_charge=*
+    mkdir /mnt/vendor/persist/charging 0700 root root
+    write /mnt/vendor/persist/charging/slow_charge ${persist.sys.slow_charge}
+
+# Apply the saved choice before the framework does: early in boot and in
+# off-mode charging, where it never runs (the driver keeps it until it probes)
+on post-fs
+    copy /mnt/vendor/persist/charging/slow_charge_ma /sys/module/qpnp_smb5/parameters/slow_charge_icl_ma
+    copy /mnt/vendor/persist/charging/slow_charge /sys/module/qpnp_smb5/parameters/slow_charge
+
+# Charger mode skips "on fs": mount persist just to read the choice
+on charger
+    mkdir /mnt/vendor/persist
+    mount_all /vendor/etc/fstab.charger_persist --early
+    copy /mnt/vendor/persist/charging/slow_charge_ma /sys/module/qpnp_smb5/parameters/slow_charge_icl_ma
+    copy /mnt/vendor/persist/charging/slow_charge /sys/module/qpnp_smb5/parameters/slow_charge
+    umount /mnt/vendor/persist

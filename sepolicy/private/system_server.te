@@ -1,0 +1,2 @@
+# Slow charging mode mirrored by LineageHealth (FastChargeController)
+set_prop(system_server, slow_charge_prop)

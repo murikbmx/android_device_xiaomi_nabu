@@ -1,0 +1,4 @@
+# Mounted by init.xiaomi.rc in off-mode charging only, to read the slow
+# charging choice (normally fstab.qcom mounts it in "on fs", which charger
+# mode skips). Keep in sync with the persist line of fstab.qcom.
+/dev/block/bootdevice/by-name/persist                   /mnt/vendor/persist    ext4    noatime,nosuid,nodev,barrier=1                       wait,check

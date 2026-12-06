@@ -14,4 +14,7 @@
 
     <!-- Whether device has a screen with a higher aspect ratio -->
     <bool name="config_haveHigherAspectRatioScreen">true</bool>
+
+    <!-- Charge slowly (5V only) by default: FastChargeMode.NONE -->
+    <integer name="config_fastChargeDefaultMode">1</integer>
 </resources>

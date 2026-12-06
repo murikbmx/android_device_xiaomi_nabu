@@ -13,6 +13,12 @@ prebuilt_etc {
     vendor_ramdisk_available: true,
 }
 
+prebuilt_etc {
+    name: "fstab.charger_persist",
+    src: "etc/fstab.charger_persist",
+    vendor: true,
+}
+
 // Init scripts
 sh_binary {
     name: "init.class_main.sh",
