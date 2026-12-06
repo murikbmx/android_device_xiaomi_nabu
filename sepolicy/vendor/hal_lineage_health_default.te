@@ -1,3 +1,5 @@
-# Charging control: battery_charging_enabled of the smb5 battery supply
+# Charging control: input_suspend of the smb5 battery supply (stops both the
+# main charger and the charge pump; battery_charging_enabled is driven by the
+# pd_policy_manager itself)
 allow hal_lineage_health_default { sysfs_battery_supply vendor_sysfs_battery_supply }:dir r_dir_perms;
 allow hal_lineage_health_default { sysfs_battery_supply vendor_sysfs_battery_supply }:file rw_file_perms;
