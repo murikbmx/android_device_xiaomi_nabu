@@ -143,6 +143,14 @@ vendor.qcom.bluetooth.soc=cherokee
 
 # Camera
 vendor.camera.aux.packagelist=org.codeaurora.snapcam,com.android.camera
+ro.vendor.camera.torch_strength.camera_id=0
+ro.vendor.camera.torch_strength.current_node=/sys/class/leds/led:torch_0/brightness
+ro.vendor.camera.torch_strength.switch_node=/sys/class/leds/led:switch_0/brightness
+ro.vendor.camera.torch_strength.max_current=500
+ro.vendor.camera.torch_strength.default_current=200
+ro.vendor.camera.torch_strength.levels=100
+ro.vendor.camera.torch_strength.live_update=true
+ro.vendor.camera.torch_strength.override_node=/sys/module/leds_qpnp_flash_v2/parameters/torch_override_ma
 
 # Chipset
 ro.soc.manufacturer=QTI

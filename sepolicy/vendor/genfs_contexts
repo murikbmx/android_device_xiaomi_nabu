@@ -151,3 +151,4 @@ genfscon sysfs /devices/virtual/input/input4/wakeup                             
 # Slow charging
 genfscon sysfs /module/qpnp_smb5/parameters/slow_charge                                            u:object_r:sysfs_slow_charge:s0
 genfscon sysfs /module/qpnp_smb5/parameters/slow_charge_icl_ma                                     u:object_r:sysfs_slow_charge:s0
+genfscon sysfs /module/leds_qpnp_flash_v2/parameters/torch_override_ma                          u:object_r:sysfs_leds:s0
