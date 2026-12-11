@@ -1,0 +1,2 @@
+# Quick Settings charging speed tile (SystemUI) sets the slow charging current
+set_prop(platform_app, slow_charge_prop)
